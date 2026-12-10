@@ -1,0 +1,18 @@
+# Ball-detector promotion policy. Model selection cannot pass using validation-only data.
+stage: pipeline_filtered
+minimum_precision: 0.90
+minimum_recall: 0.90
+minimum_f1: 0.90
+minimum_per_match_f1: 0.85
+minimum_total_frames: 500
+minimum_matches: 3
+
+evaluations:
+  # Current 49-frame checkpoint-selection split. Deliberately ineligible for promotion.
+  - match_id: man_utd_4_4_aston_villa_highlights
+    role: validation
+    report: outputs/sprint3_5/validation_head_to_head_v4.json
+  # Add independently annotated, frozen matches below before promotion is evaluated:
+  # - match_id: unseen_match_1
+  #   role: final_test
+  #   report: outputs/sprint3_6/unseen_match_1_ball_eval.json

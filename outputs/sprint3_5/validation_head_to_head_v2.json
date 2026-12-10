@@ -1,0 +1,933 @@
+{
+  "validation_split": "data/sprint3_5_ball_yolo/images/val",
+  "num_frames": 49,
+  "num_gt_boxes": 49,
+  "imgsz": 1280,
+  "device": "cpu",
+  "baseline": {
+    "weights": "yolo11s.pt",
+    "ball_class_id": 32,
+    "imgsz": 1280,
+    "device": "cpu",
+    "inference_ms_per_image": 733.16,
+    "raw": {
+      "ap_center_25px": 0.4789,
+      "ap_iou_050": 0.1004,
+      "best_center_25px": {
+        "conf_threshold": 0.35,
+        "precision": 0.6111,
+        "recall": 0.449,
+        "f1": 0.5176,
+        "tp": 22,
+        "fp": 14,
+        "fn": 27,
+        "fp_per_frame": 0.2857
+      },
+      "best_iou_050": {
+        "conf_threshold": 0.5,
+        "precision": 0.3333,
+        "recall": 0.1429,
+        "f1": 0.2,
+        "tp": 7,
+        "fp": 14,
+        "fn": 42,
+        "fp_per_frame": 0.2857
+      },
+      "sweep_center_25px": [
+        {
+          "conf_threshold": 0.03,
+          "precision": 0.1452,
+          "recall": 0.7347,
+          "f1": 0.2424,
+          "tp": 36,
+          "fp": 212,
+          "fn": 13,
+          "fp_per_frame": 4.3265
+        },
+        {
+          "conf_threshold": 0.05,
+          "precision": 0.1771,
+          "recall": 0.6939,
+          "f1": 0.2822,
+          "tp": 34,
+          "fp": 158,
+          "fn": 15,
+          "fp_per_frame": 3.2245
+        },
+        {
+          "conf_threshold": 0.08,
+          "precision": 0.22,
+          "recall": 0.6735,
+          "f1": 0.3317,
+          "tp": 33,
+          "fp": 117,
+          "fn": 16,
+          "fp_per_frame": 2.3878
+        },
+        {
+          "conf_threshold": 0.1,
+          "precision": 0.2424,
+          "recall": 0.6531,
+          "f1": 0.3536,
+          "tp": 32,
+          "fp": 100,
+          "fn": 17,
+          "fp_per_frame": 2.0408
+        },
+        {
+          "conf_threshold": 0.12,
+          "precision": 0.2759,
+          "recall": 0.6531,
+          "f1": 0.3879,
+          "tp": 32,
+          "fp": 84,
+          "fn": 17,
+          "fp_per_frame": 1.7143
+        },
+        {
+          "conf_threshold": 0.15,
+          "precision": 0.2959,
+          "recall": 0.5918,
+          "f1": 0.3946,
+          "tp": 29,
+          "fp": 69,
+          "fn": 20,
+          "fp_per_frame": 1.4082
+        },
+        {
+          "conf_threshold": 0.2,
+          "precision": 0.4085,
+          "recall": 0.5918,
+          "f1": 0.4833,
+          "tp": 29,
+          "fp": 42,
+          "fn": 20,
+          "fp_per_frame": 0.8571
+        },
+        {
+          "conf_threshold": 0.25,
+          "precision": 0.4667,
+          "recall": 0.5714,
+          "f1": 0.5138,
+          "tp": 28,
+          "fp": 32,
+          "fn": 21,
+          "fp_per_frame": 0.6531
+        },
+        {
+          "conf_threshold": 0.35,
+          "precision": 0.6111,
+          "recall": 0.449,
+          "f1": 0.5176,
+          "tp": 22,
+          "fp": 14,
+          "fn": 27,
+          "fp_per_frame": 0.2857
+        },
+        {
+          "conf_threshold": 0.5,
+          "precision": 0.6667,
+          "recall": 0.2857,
+          "f1": 0.4,
+          "tp": 14,
+          "fp": 7,
+          "fn": 35,
+          "fp_per_frame": 0.1429
+        }
+      ],
+      "sweep_iou_050": [
+        {
+          "conf_threshold": 0.03,
+          "precision": 0.0444,
+          "recall": 0.2245,
+          "f1": 0.0741,
+          "tp": 11,
+          "fp": 237,
+          "fn": 38,
+          "fp_per_frame": 4.8367
+        },
+        {
+          "conf_threshold": 0.05,
+          "precision": 0.0521,
+          "recall": 0.2041,
+          "f1": 0.083,
+          "tp": 10,
+          "fp": 182,
+          "fn": 39,
+          "fp_per_frame": 3.7143
+        },
+        {
+          "conf_threshold": 0.08,
+          "precision": 0.06,
+          "recall": 0.1837,
+          "f1": 0.0905,
+          "tp": 9,
+          "fp": 141,
+          "fn": 40,
+          "fp_per_frame": 2.8776
+        },
+        {
+          "conf_threshold": 0.1,
+          "precision": 0.0682,
+          "recall": 0.1837,
+          "f1": 0.0994,
+          "tp": 9,
+          "fp": 123,
+          "fn": 40,
+          "fp_per_frame": 2.5102
+        },
+        {
+          "conf_threshold": 0.12,
+          "precision": 0.0776,
+          "recall": 0.1837,
+          "f1": 0.1091,
+          "tp": 9,
+          "fp": 107,
+          "fn": 40,
+          "fp_per_frame": 2.1837
+        },
+        {
+          "conf_threshold": 0.15,
+          "precision": 0.0918,
+          "recall": 0.1837,
+          "f1": 0.1224,
+          "tp": 9,
+          "fp": 89,
+          "fn": 40,
+          "fp_per_frame": 1.8163
+        },
+        {
+          "conf_threshold": 0.2,
+          "precision": 0.1268,
+          "recall": 0.1837,
+          "f1": 0.15,
+          "tp": 9,
+          "fp": 62,
+          "fn": 40,
+          "fp_per_frame": 1.2653
+        },
+        {
+          "conf_threshold": 0.25,
+          "precision": 0.15,
+          "recall": 0.1837,
+          "f1": 0.1651,
+          "tp": 9,
+          "fp": 51,
+          "fn": 40,
+          "fp_per_frame": 1.0408
+        },
+        {
+          "conf_threshold": 0.35,
+          "precision": 0.2222,
+          "recall": 0.1633,
+          "f1": 0.1882,
+          "tp": 8,
+          "fp": 28,
+          "fn": 41,
+          "fp_per_frame": 0.5714
+        },
+        {
+          "conf_threshold": 0.5,
+          "precision": 0.3333,
+          "recall": 0.1429,
+          "f1": 0.2,
+          "tp": 7,
+          "fp": 14,
+          "fn": 42,
+          "fp_per_frame": 0.2857
+        }
+      ]
+    },
+    "pipeline_filtered": {
+      "ap_center_25px": 0.5398,
+      "ap_iou_050": 0.1048,
+      "best_center_25px": {
+        "conf_threshold": 0.25,
+        "precision": 0.5957,
+        "recall": 0.5714,
+        "f1": 0.5833,
+        "tp": 28,
+        "fp": 19,
+        "fn": 21,
+        "fp_per_frame": 0.3878
+      },
+      "best_iou_050": {
+        "conf_threshold": 0.5,
+        "precision": 0.3684,
+        "recall": 0.1429,
+        "f1": 0.2059,
+        "tp": 7,
+        "fp": 12,
+        "fn": 42,
+        "fp_per_frame": 0.2449
+      },
+      "sweep_center_25px": [
+        {
+          "conf_threshold": 0.03,
+          "precision": 0.2846,
+          "recall": 0.7143,
+          "f1": 0.407,
+          "tp": 35,
+          "fp": 88,
+          "fn": 14,
+          "fp_per_frame": 1.7959
+        },
+        {
+          "conf_threshold": 0.05,
+          "precision": 0.3148,
+          "recall": 0.6939,
+          "f1": 0.4331,
+          "tp": 34,
+          "fp": 74,
+          "fn": 15,
+          "fp_per_frame": 1.5102
+        },
+        {
+          "conf_threshold": 0.08,
+          "precision": 0.3667,
+          "recall": 0.6735,
+          "f1": 0.4748,
+          "tp": 33,
+          "fp": 57,
+          "fn": 16,
+          "fp_per_frame": 1.1633
+        },
+        {
+          "conf_threshold": 0.1,
+          "precision": 0.3951,
+          "recall": 0.6531,
+          "f1": 0.4923,
+          "tp": 32,
+          "fp": 49,
+          "fn": 17,
+          "fp_per_frame": 1.0
+        },
+        {
+          "conf_threshold": 0.12,
+          "precision": 0.4384,
+          "recall": 0.6531,
+          "f1": 0.5246,
+          "tp": 32,
+          "fp": 41,
+          "fn": 17,
+          "fp_per_frame": 0.8367
+        },
+        {
+          "conf_threshold": 0.15,
+          "precision": 0.4531,
+          "recall": 0.5918,
+          "f1": 0.5133,
+          "tp": 29,
+          "fp": 35,
+          "fn": 20,
+          "fp_per_frame": 0.7143
+        },
+        {
+          "conf_threshold": 0.2,
+          "precision": 0.537,
+          "recall": 0.5918,
+          "f1": 0.5631,
+          "tp": 29,
+          "fp": 25,
+          "fn": 20,
+          "fp_per_frame": 0.5102
+        },
+        {
+          "conf_threshold": 0.25,
+          "precision": 0.5957,
+          "recall": 0.5714,
+          "f1": 0.5833,
+          "tp": 28,
+          "fp": 19,
+          "fn": 21,
+          "fp_per_frame": 0.3878
+        },
+        {
+          "conf_threshold": 0.35,
+          "precision": 0.6875,
+          "recall": 0.449,
+          "f1": 0.5432,
+          "tp": 22,
+          "fp": 10,
+          "fn": 27,
+          "fp_per_frame": 0.2041
+        },
+        {
+          "conf_threshold": 0.5,
+          "precision": 0.7368,
+          "recall": 0.2857,
+          "f1": 0.4118,
+          "tp": 14,
+          "fp": 5,
+          "fn": 35,
+          "fp_per_frame": 0.102
+        }
+      ],
+      "sweep_iou_050": [
+        {
+          "conf_threshold": 0.03,
+          "precision": 0.0813,
+          "recall": 0.2041,
+          "f1": 0.1163,
+          "tp": 10,
+          "fp": 113,
+          "fn": 39,
+          "fp_per_frame": 2.3061
+        },
+        {
+          "conf_threshold": 0.05,
+          "precision": 0.0926,
+          "recall": 0.2041,
+          "f1": 0.1274,
+          "tp": 10,
+          "fp": 98,
+          "fn": 39,
+          "fp_per_frame": 2.0
+        },
+        {
+          "conf_threshold": 0.08,
+          "precision": 0.1,
+          "recall": 0.1837,
+          "f1": 0.1295,
+          "tp": 9,
+          "fp": 81,
+          "fn": 40,
+          "fp_per_frame": 1.6531
+        },
+        {
+          "conf_threshold": 0.1,
+          "precision": 0.1111,
+          "recall": 0.1837,
+          "f1": 0.1385,
+          "tp": 9,
+          "fp": 72,
+          "fn": 40,
+          "fp_per_frame": 1.4694
+        },
+        {
+          "conf_threshold": 0.12,
+          "precision": 0.1233,
+          "recall": 0.1837,
+          "f1": 0.1475,
+          "tp": 9,
+          "fp": 64,
+          "fn": 40,
+          "fp_per_frame": 1.3061
+        },
+        {
+          "conf_threshold": 0.15,
+          "precision": 0.1406,
+          "recall": 0.1837,
+          "f1": 0.1593,
+          "tp": 9,
+          "fp": 55,
+          "fn": 40,
+          "fp_per_frame": 1.1224
+        },
+        {
+          "conf_threshold": 0.2,
+          "precision": 0.1667,
+          "recall": 0.1837,
+          "f1": 0.1748,
+          "tp": 9,
+          "fp": 45,
+          "fn": 40,
+          "fp_per_frame": 0.9184
+        },
+        {
+          "conf_threshold": 0.25,
+          "precision": 0.1915,
+          "recall": 0.1837,
+          "f1": 0.1875,
+          "tp": 9,
+          "fp": 38,
+          "fn": 40,
+          "fp_per_frame": 0.7755
+        },
+        {
+          "conf_threshold": 0.35,
+          "precision": 0.25,
+          "recall": 0.1633,
+          "f1": 0.1975,
+          "tp": 8,
+          "fp": 24,
+          "fn": 41,
+          "fp_per_frame": 0.4898
+        },
+        {
+          "conf_threshold": 0.5,
+          "precision": 0.3684,
+          "recall": 0.1429,
+          "f1": 0.2059,
+          "tp": 7,
+          "fp": 12,
+          "fn": 42,
+          "fp_per_frame": 0.2449
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "weights": "outputs/sprint3_5/weights/best_v2.pt",
+    "ball_class_id": 0,
+    "imgsz": 1280,
+    "device": "cpu",
+    "inference_ms_per_image": 1873.22,
+    "raw": {
+      "ap_center_25px": 0.4885,
+      "ap_iou_050": 0.3605,
+      "best_center_25px": {
+        "conf_threshold": 0.2,
+        "precision": 0.6364,
+        "recall": 0.4286,
+        "f1": 0.5122,
+        "tp": 21,
+        "fp": 12,
+        "fn": 28,
+        "fp_per_frame": 0.2449
+      },
+      "best_iou_050": {
+        "conf_threshold": 0.2,
+        "precision": 0.5455,
+        "recall": 0.3673,
+        "f1": 0.439,
+        "tp": 18,
+        "fp": 15,
+        "fn": 31,
+        "fp_per_frame": 0.3061
+      },
+      "sweep_center_25px": [
+        {
+          "conf_threshold": 0.03,
+          "precision": 0.2102,
+          "recall": 0.6735,
+          "f1": 0.3204,
+          "tp": 33,
+          "fp": 124,
+          "fn": 16,
+          "fp_per_frame": 2.5306
+        },
+        {
+          "conf_threshold": 0.05,
+          "precision": 0.2778,
+          "recall": 0.6122,
+          "f1": 0.3822,
+          "tp": 30,
+          "fp": 78,
+          "fn": 19,
+          "fp_per_frame": 1.5918
+        },
+        {
+          "conf_threshold": 0.08,
+          "precision": 0.3467,
+          "recall": 0.5306,
+          "f1": 0.4194,
+          "tp": 26,
+          "fp": 49,
+          "fn": 23,
+          "fp_per_frame": 1.0
+        },
+        {
+          "conf_threshold": 0.1,
+          "precision": 0.4098,
+          "recall": 0.5102,
+          "f1": 0.4545,
+          "tp": 25,
+          "fp": 36,
+          "fn": 24,
+          "fp_per_frame": 0.7347
+        },
+        {
+          "conf_threshold": 0.12,
+          "precision": 0.4259,
+          "recall": 0.4694,
+          "f1": 0.4466,
+          "tp": 23,
+          "fp": 31,
+          "fn": 26,
+          "fp_per_frame": 0.6327
+        },
+        {
+          "conf_threshold": 0.15,
+          "precision": 0.5116,
+          "recall": 0.449,
+          "f1": 0.4783,
+          "tp": 22,
+          "fp": 21,
+          "fn": 27,
+          "fp_per_frame": 0.4286
+        },
+        {
+          "conf_threshold": 0.2,
+          "precision": 0.6364,
+          "recall": 0.4286,
+          "f1": 0.5122,
+          "tp": 21,
+          "fp": 12,
+          "fn": 28,
+          "fp_per_frame": 0.2449
+        },
+        {
+          "conf_threshold": 0.25,
+          "precision": 0.7778,
+          "recall": 0.2857,
+          "f1": 0.4179,
+          "tp": 14,
+          "fp": 4,
+          "fn": 35,
+          "fp_per_frame": 0.0816
+        },
+        {
+          "conf_threshold": 0.35,
+          "precision": 1.0,
+          "recall": 0.2449,
+          "f1": 0.3934,
+          "tp": 12,
+          "fp": 0,
+          "fn": 37,
+          "fp_per_frame": 0.0
+        },
+        {
+          "conf_threshold": 0.5,
+          "precision": 1.0,
+          "recall": 0.0612,
+          "f1": 0.1154,
+          "tp": 3,
+          "fp": 0,
+          "fn": 46,
+          "fp_per_frame": 0.0
+        }
+      ],
+      "sweep_iou_050": [
+        {
+          "conf_threshold": 0.03,
+          "precision": 0.172,
+          "recall": 0.551,
+          "f1": 0.2621,
+          "tp": 27,
+          "fp": 130,
+          "fn": 22,
+          "fp_per_frame": 2.6531
+        },
+        {
+          "conf_threshold": 0.05,
+          "precision": 0.2222,
+          "recall": 0.4898,
+          "f1": 0.3057,
+          "tp": 24,
+          "fp": 84,
+          "fn": 25,
+          "fp_per_frame": 1.7143
+        },
+        {
+          "conf_threshold": 0.08,
+          "precision": 0.28,
+          "recall": 0.4286,
+          "f1": 0.3387,
+          "tp": 21,
+          "fp": 54,
+          "fn": 28,
+          "fp_per_frame": 1.102
+        },
+        {
+          "conf_threshold": 0.1,
+          "precision": 0.3443,
+          "recall": 0.4286,
+          "f1": 0.3818,
+          "tp": 21,
+          "fp": 40,
+          "fn": 28,
+          "fp_per_frame": 0.8163
+        },
+        {
+          "conf_threshold": 0.12,
+          "precision": 0.3519,
+          "recall": 0.3878,
+          "f1": 0.3689,
+          "tp": 19,
+          "fp": 35,
+          "fn": 30,
+          "fp_per_frame": 0.7143
+        },
+        {
+          "conf_threshold": 0.15,
+          "precision": 0.4419,
+          "recall": 0.3878,
+          "f1": 0.413,
+          "tp": 19,
+          "fp": 24,
+          "fn": 30,
+          "fp_per_frame": 0.4898
+        },
+        {
+          "conf_threshold": 0.2,
+          "precision": 0.5455,
+          "recall": 0.3673,
+          "f1": 0.439,
+          "tp": 18,
+          "fp": 15,
+          "fn": 31,
+          "fp_per_frame": 0.3061
+        },
+        {
+          "conf_threshold": 0.25,
+          "precision": 0.6111,
+          "recall": 0.2245,
+          "f1": 0.3284,
+          "tp": 11,
+          "fp": 7,
+          "fn": 38,
+          "fp_per_frame": 0.1429
+        },
+        {
+          "conf_threshold": 0.35,
+          "precision": 0.8333,
+          "recall": 0.2041,
+          "f1": 0.3279,
+          "tp": 10,
+          "fp": 2,
+          "fn": 39,
+          "fp_per_frame": 0.0408
+        },
+        {
+          "conf_threshold": 0.5,
+          "precision": 1.0,
+          "recall": 0.0612,
+          "f1": 0.1154,
+          "tp": 3,
+          "fp": 0,
+          "fn": 46,
+          "fp_per_frame": 0.0
+        }
+      ]
+    },
+    "pipeline_filtered": {
+      "ap_center_25px": 0.5775,
+      "ap_iou_050": 0.3969,
+      "best_center_25px": {
+        "conf_threshold": 0.05,
+        "precision": 0.5686,
+        "recall": 0.5918,
+        "f1": 0.58,
+        "tp": 29,
+        "fp": 22,
+        "fn": 20,
+        "fp_per_frame": 0.449
+      },
+      "best_iou_050": {
+        "conf_threshold": 0.1,
+        "precision": 0.5714,
+        "recall": 0.4082,
+        "f1": 0.4762,
+        "tp": 20,
+        "fp": 15,
+        "fn": 29,
+        "fp_per_frame": 0.3061
+      },
+      "sweep_center_25px": [
+        {
+          "conf_threshold": 0.03,
+          "precision": 0.4925,
+          "recall": 0.6735,
+          "f1": 0.569,
+          "tp": 33,
+          "fp": 34,
+          "fn": 16,
+          "fp_per_frame": 0.6939
+        },
+        {
+          "conf_threshold": 0.05,
+          "precision": 0.5686,
+          "recall": 0.5918,
+          "f1": 0.58,
+          "tp": 29,
+          "fp": 22,
+          "fn": 20,
+          "fp_per_frame": 0.449
+        },
+        {
+          "conf_threshold": 0.08,
+          "precision": 0.625,
+          "recall": 0.5102,
+          "f1": 0.5618,
+          "tp": 25,
+          "fp": 15,
+          "fn": 24,
+          "fp_per_frame": 0.3061
+        },
+        {
+          "conf_threshold": 0.1,
+          "precision": 0.6857,
+          "recall": 0.4898,
+          "f1": 0.5714,
+          "tp": 24,
+          "fp": 11,
+          "fn": 25,
+          "fp_per_frame": 0.2245
+        },
+        {
+          "conf_threshold": 0.12,
+          "precision": 0.7097,
+          "recall": 0.449,
+          "f1": 0.55,
+          "tp": 22,
+          "fp": 9,
+          "fn": 27,
+          "fp_per_frame": 0.1837
+        },
+        {
+          "conf_threshold": 0.15,
+          "precision": 0.7778,
+          "recall": 0.4286,
+          "f1": 0.5526,
+          "tp": 21,
+          "fp": 6,
+          "fn": 28,
+          "fp_per_frame": 0.1224
+        },
+        {
+          "conf_threshold": 0.2,
+          "precision": 0.8333,
+          "recall": 0.4082,
+          "f1": 0.5479,
+          "tp": 20,
+          "fp": 4,
+          "fn": 29,
+          "fp_per_frame": 0.0816
+        },
+        {
+          "conf_threshold": 0.25,
+          "precision": 0.8667,
+          "recall": 0.2653,
+          "f1": 0.4062,
+          "tp": 13,
+          "fp": 2,
+          "fn": 36,
+          "fp_per_frame": 0.0408
+        },
+        {
+          "conf_threshold": 0.35,
+          "precision": 1.0,
+          "recall": 0.2245,
+          "f1": 0.3667,
+          "tp": 11,
+          "fp": 0,
+          "fn": 38,
+          "fp_per_frame": 0.0
+        },
+        {
+          "conf_threshold": 0.5,
+          "precision": 1.0,
+          "recall": 0.0408,
+          "f1": 0.0784,
+          "tp": 2,
+          "fp": 0,
+          "fn": 47,
+          "fp_per_frame": 0.0
+        }
+      ],
+      "sweep_iou_050": [
+        {
+          "conf_threshold": 0.03,
+          "precision": 0.3881,
+          "recall": 0.5306,
+          "f1": 0.4483,
+          "tp": 26,
+          "fp": 41,
+          "fn": 23,
+          "fp_per_frame": 0.8367
+        },
+        {
+          "conf_threshold": 0.05,
+          "precision": 0.4314,
+          "recall": 0.449,
+          "f1": 0.44,
+          "tp": 22,
+          "fp": 29,
+          "fn": 27,
+          "fp_per_frame": 0.5918
+        },
+        {
+          "conf_threshold": 0.08,
+          "precision": 0.5,
+          "recall": 0.4082,
+          "f1": 0.4494,
+          "tp": 20,
+          "fp": 20,
+          "fn": 29,
+          "fp_per_frame": 0.4082
+        },
+        {
+          "conf_threshold": 0.1,
+          "precision": 0.5714,
+          "recall": 0.4082,
+          "f1": 0.4762,
+          "tp": 20,
+          "fp": 15,
+          "fn": 29,
+          "fp_per_frame": 0.3061
+        },
+        {
+          "conf_threshold": 0.12,
+          "precision": 0.5806,
+          "recall": 0.3673,
+          "f1": 0.45,
+          "tp": 18,
+          "fp": 13,
+          "fn": 31,
+          "fp_per_frame": 0.2653
+        },
+        {
+          "conf_threshold": 0.15,
+          "precision": 0.6667,
+          "recall": 0.3673,
+          "f1": 0.4737,
+          "tp": 18,
+          "fp": 9,
+          "fn": 31,
+          "fp_per_frame": 0.1837
+        },
+        {
+          "conf_threshold": 0.2,
+          "precision": 0.7083,
+          "recall": 0.3469,
+          "f1": 0.4658,
+          "tp": 17,
+          "fp": 7,
+          "fn": 32,
+          "fp_per_frame": 0.1429
+        },
+        {
+          "conf_threshold": 0.25,
+          "precision": 0.6667,
+          "recall": 0.2041,
+          "f1": 0.3125,
+          "tp": 10,
+          "fp": 5,
+          "fn": 39,
+          "fp_per_frame": 0.102
+        },
+        {
+          "conf_threshold": 0.35,
+          "precision": 0.8182,
+          "recall": 0.1837,
+          "f1": 0.3,
+          "tp": 9,
+          "fp": 2,
+          "fn": 40,
+          "fp_per_frame": 0.0408
+        },
+        {
+          "conf_threshold": 0.5,
+          "precision": 1.0,
+          "recall": 0.0408,
+          "f1": 0.0784,
+          "tp": 2,
+          "fp": 0,
+          "fn": 47,
+          "fp_per_frame": 0.0
+        }
+      ]
+    }
+  }
+}

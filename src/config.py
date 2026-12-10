@@ -39,6 +39,11 @@ class DetectionConfig:
     player_containment_iom: float = 0.72
     ball_nms_iou: float = 0.35
     include_full_frame_in_tiled: bool = False
+    # Sprint 3.5+: optional dedicated fine-tuned football-only detector weights.
+    # When None (default), `model_name` detects both players (COCO 0) and balls (COCO 32).
+    ball_model_name: Optional[str] = None
+    ball_model_class_id: int = 0
+    ball_model_imgsz: Optional[int] = None
 
 
 @dataclass
