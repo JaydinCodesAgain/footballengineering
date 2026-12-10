@@ -65,6 +65,7 @@ class FootballDetector:
         self.half: bool = resolved_half
         self.fell_back_to_cpu: bool = fell_back
         self._model = None
+        self._ball_model = None
 
     @property
     def model(self):
@@ -73,6 +74,28 @@ class FootballDetector:
 
             self._model = YOLO(self.config.model_name)
         return self._model
+
+    @property
+    def has_dedicated_ball_model(self) -> bool:
+        return bool(self.config.ball_model_name)
+
+    @property
+    def ball_model(self):
+        if not self.has_dedicated_ball_model:
+            return self.model
+        if self._ball_model is None:
+            from ultralytics import YOLO
+
+            self._ball_model = YOLO(str(self.config.ball_model_name))
+        return self._ball_model
+
+    @property
+    def _effective_ball_class_id(self) -> int:
+        return (
+            int(self.config.ball_model_class_id)
+            if self.has_dedicated_ball_model
+            else COCO_BALL_CLASS_ID
+        )
 
     def should_use_tiled(self, frame_shape: Tuple[int, int]) -> bool:
         """Return True if multi-tile detection should be used for `frame_shape`."""
@@ -161,45 +184,107 @@ class FootballDetector:
         for start in range(0, len(tiles), batch_sz):
             batch_tiles = tiles[start : start + batch_sz]
             batch_views = views[start : start + batch_sz]
-            pred_kwargs: Dict[str, Any] = {
-                "classes": [COCO_PERSON_CLASS_ID, COCO_BALL_CLASS_ID],
-                "conf": min_conf,
-                "imgsz": imgsz,
-                "device": self.device,
-                "verbose": False,
-            }
-            if self.half:
-                pred_kwargs["half"] = True
-            results = self.model.predict(batch_views, **pred_kwargs)
-            if not results:
-                continue
-            for tile, res in zip(batch_tiles, results):
-                local_recs = self.parse_ultralytics_boxes(
-                    res.boxes,
-                    frame_number=frame_number,
-                    timestamp=timestamp,
-                    person_conf=p_conf,
-                    ball_conf=b_conf,
-                )
-                for rec in local_recs:
-                    gx1 = rec.bbox[0] + tile.x1
-                    gy1 = rec.bbox[1] + tile.y1
-                    gx2 = rec.bbox[2] + tile.x1
-                    gy2 = rec.bbox[3] + tile.y1
-                    mapped.append(
-                        (
-                            DetectionRecord(
-                                frame_number=rec.frame_number,
-                                timestamp=rec.timestamp,
-                                class_id=rec.class_id,
-                                class_name=rec.class_name,
-                                bbox=(gx1, gy1, gx2, gy2),
-                                confidence=rec.confidence,
-                                tracking_id=None,
-                            ),
-                            tile,
+            if self.has_dedicated_ball_model:
+                person_kwargs: Dict[str, Any] = {
+                    "classes": [COCO_PERSON_CLASS_ID],
+                    "conf": p_conf,
+                    "imgsz": imgsz,
+                    "device": self.device,
+                    "verbose": False,
+                }
+                ball_kwargs: Dict[str, Any] = {
+                    "classes": [self._effective_ball_class_id],
+                    "conf": b_conf,
+                    "imgsz": int(self.config.ball_model_imgsz or imgsz),
+                    "device": self.device,
+                    "verbose": False,
+                }
+                if self.half:
+                    person_kwargs["half"] = True
+                    ball_kwargs["half"] = True
+                person_results = self.model.predict(batch_views, **person_kwargs) or []
+                ball_results = self.ball_model.predict(batch_views, **ball_kwargs) or []
+                for idx_tile, tile in enumerate(batch_tiles):
+                    local_recs: List[DetectionRecord] = []
+                    if idx_tile < len(person_results):
+                        local_recs.extend(
+                            self.parse_ultralytics_boxes(
+                                person_results[idx_tile].boxes,
+                                frame_number=frame_number,
+                                timestamp=timestamp,
+                                person_conf=p_conf,
+                                ball_conf=1.1,
+                            )
                         )
+                    if idx_tile < len(ball_results):
+                        local_recs.extend(
+                            self.parse_ball_only_boxes(
+                                ball_results[idx_tile].boxes,
+                                frame_number=frame_number,
+                                timestamp=timestamp,
+                                ball_conf=b_conf,
+                                ball_class_id=self._effective_ball_class_id,
+                            )
+                        )
+                    for rec in local_recs:
+                        gx1 = rec.bbox[0] + tile.x1
+                        gy1 = rec.bbox[1] + tile.y1
+                        gx2 = rec.bbox[2] + tile.x1
+                        gy2 = rec.bbox[3] + tile.y1
+                        mapped.append(
+                            (
+                                DetectionRecord(
+                                    frame_number=rec.frame_number,
+                                    timestamp=rec.timestamp,
+                                    class_id=rec.class_id,
+                                    class_name=rec.class_name,
+                                    bbox=(gx1, gy1, gx2, gy2),
+                                    confidence=rec.confidence,
+                                    tracking_id=None,
+                                ),
+                                tile,
+                            )
+                        )
+            else:
+                pred_kwargs: Dict[str, Any] = {
+                    "classes": [COCO_PERSON_CLASS_ID, COCO_BALL_CLASS_ID],
+                    "conf": min_conf,
+                    "imgsz": imgsz,
+                    "device": self.device,
+                    "verbose": False,
+                }
+                if self.half:
+                    pred_kwargs["half"] = True
+                results = self.model.predict(batch_views, **pred_kwargs)
+                if not results:
+                    continue
+                for tile, res in zip(batch_tiles, results):
+                    local_recs = self.parse_ultralytics_boxes(
+                        res.boxes,
+                        frame_number=frame_number,
+                        timestamp=timestamp,
+                        person_conf=p_conf,
+                        ball_conf=b_conf,
                     )
+                    for rec in local_recs:
+                        gx1 = rec.bbox[0] + tile.x1
+                        gy1 = rec.bbox[1] + tile.y1
+                        gx2 = rec.bbox[2] + tile.x1
+                        gy2 = rec.bbox[3] + tile.y1
+                        mapped.append(
+                            (
+                                DetectionRecord(
+                                    frame_number=rec.frame_number,
+                                    timestamp=rec.timestamp,
+                                    class_id=rec.class_id,
+                                    class_name=rec.class_name,
+                                    bbox=(gx1, gy1, gx2, gy2),
+                                    confidence=rec.confidence,
+                                    tracking_id=None,
+                                ),
+                                tile,
+                            )
+                        )
 
         use_global = (
             bool(include_full_frame)
@@ -239,6 +324,49 @@ class FootballDetector:
         b_conf = float(ball_conf_override if ball_conf_override is not None else self.config.ball_conf)
         min_conf = min(p_conf, b_conf)
         imgsz = int(imgsz_override if imgsz_override is not None else self.config.imgsz)
+
+        if self.has_dedicated_ball_model:
+            person_kwargs: Dict[str, Any] = {
+                "classes": [COCO_PERSON_CLASS_ID],
+                "conf": p_conf,
+                "imgsz": imgsz,
+                "device": self.device,
+                "verbose": False,
+            }
+            ball_kwargs: Dict[str, Any] = {
+                "classes": [self._effective_ball_class_id],
+                "conf": b_conf,
+                "imgsz": int(imgsz_override if imgsz_override is not None else (self.config.ball_model_imgsz or imgsz)),
+                "device": self.device,
+                "verbose": False,
+            }
+            if self.half:
+                person_kwargs["half"] = True
+                ball_kwargs["half"] = True
+            records: List[DetectionRecord] = []
+            person_results = self.model.predict(frame_bgr, **person_kwargs)
+            if person_results:
+                records.extend(
+                    self.parse_ultralytics_boxes(
+                        person_results[0].boxes,
+                        frame_number=frame_number,
+                        timestamp=timestamp,
+                        person_conf=p_conf,
+                        ball_conf=1.1,
+                    )
+                )
+            ball_results = self.ball_model.predict(frame_bgr, **ball_kwargs)
+            if ball_results:
+                records.extend(
+                    self.parse_ball_only_boxes(
+                        ball_results[0].boxes,
+                        frame_number=frame_number,
+                        timestamp=timestamp,
+                        ball_conf=b_conf,
+                        ball_class_id=self._effective_ball_class_id,
+                    )
+                )
+            return records
 
         pred_kwargs: Dict[str, Any] = {
             "classes": [COCO_PERSON_CLASS_ID, COCO_BALL_CLASS_ID],
@@ -299,8 +427,9 @@ class FootballDetector:
         b_conf = float(conf_threshold if conf_threshold is not None else self.config.roi_conf_threshold)
         roi_imgsz = max(320, min(1024, int(math.ceil(max(infer_crop.shape[:2]) / 32.0) * 32)))
 
+        ball_cls = self._effective_ball_class_id
         pred_kwargs: Dict[str, Any] = {
-            "classes": [COCO_BALL_CLASS_ID],
+            "classes": [ball_cls],
             "conf": b_conf,
             "imgsz": roi_imgsz,
             "device": self.device,
@@ -308,13 +437,13 @@ class FootballDetector:
         }
         if self.half:
             pred_kwargs["half"] = True
-        results = self.model.predict(infer_crop, **pred_kwargs)
+        results = self.ball_model.predict(infer_crop, **pred_kwargs)
         if not results or results[0].boxes is None:
             return []
 
         mapped: List[DetectionRecord] = []
         for box in results[0].boxes:
-            if int(box.cls.item()) != COCO_BALL_CLASS_ID:
+            if int(box.cls.item()) != ball_cls:
                 continue
             conf = float(box.conf.item()) if box.conf is not None else b_conf
             if conf < b_conf:
@@ -359,14 +488,15 @@ class FootballDetector:
         ]
         b_conf = float(conf_threshold if conf_threshold is not None else self.config.tile_conf_threshold)
 
+        ball_cls = self._effective_ball_class_id
         all_balls: List[DetectionRecord] = []
         for tx1, ty1, tx2, ty2 in tiles:
             crop = frame_bgr[ty1:ty2, tx1:tx2]
             if crop.size == 0:
                 continue
-            results = self.model.predict(
+            results = self.ball_model.predict(
                 crop,
-                classes=[COCO_BALL_CLASS_ID],
+                classes=[ball_cls],
                 conf=b_conf,
                 imgsz=tile_imgsz,
                 device=self.device,
@@ -375,7 +505,7 @@ class FootballDetector:
             if not results or results[0].boxes is None:
                 continue
             for box in results[0].boxes:
-                if int(box.cls.item()) != COCO_BALL_CLASS_ID:
+                if int(box.cls.item()) != ball_cls:
                     continue
                 conf = float(box.conf.item()) if box.conf is not None else b_conf
                 if conf < b_conf:
@@ -439,6 +569,43 @@ class FootballDetector:
                     bbox=(x1, y1, x2, y2),
                     confidence=round(conf, 4),
                     tracking_id=track_id,
+                )
+            )
+        return records
+
+    @staticmethod
+    def parse_ball_only_boxes(
+        boxes,
+        frame_number: int,
+        timestamp: float,
+        ball_conf: float,
+        ball_class_id: int = 0,
+    ) -> List[DetectionRecord]:
+        """Convert outputs from a dedicated ball-only YOLO model into `DetectionRecord` instances."""
+        records: List[DetectionRecord] = []
+        if boxes is None or len(boxes) == 0:
+            return records
+
+        for box in boxes:
+            cls_id = int(box.cls.item())
+            if cls_id != int(ball_class_id):
+                continue
+            conf = float(box.conf.item()) if box.conf is not None else 1.0
+            if conf < ball_conf:
+                continue
+            coords = box.xyxy[0].cpu().tolist()
+            x1, y1, x2, y2 = [int(round(float(c))) for c in coords[:4]]
+            if x2 <= x1 or y2 <= y1:
+                continue
+            records.append(
+                DetectionRecord(
+                    frame_number=int(frame_number),
+                    timestamp=round(float(timestamp), 3),
+                    class_id=COCO_BALL_CLASS_ID,
+                    class_name="ball",
+                    bbox=(x1, y1, x2, y2),
+                    confidence=round(conf, 4),
+                    tracking_id=None,
                 )
             )
         return records

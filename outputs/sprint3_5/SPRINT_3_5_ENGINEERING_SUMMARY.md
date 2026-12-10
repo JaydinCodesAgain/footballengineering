@@ -2,11 +2,29 @@
 
 ## Current outcome
 
-No football-specific model was trained. After importing the independently manual reviewer CSV exports, the training-data gate is now eligible with **307 manually verified frames** and **229 verified active-ball boxes**: **258 train images / 180 train boxes** and **49 validation images / 49 validation boxes**. The existing 74-frame benchmark remains unchanged: precision **79.41%**, recall **49.09%**, F1 **0.607**. No new accuracy metric is claimed.
+A first football-only YOLO11s ball detector candidate (`outputs/sprint3_5/weights/best.pt`) was trained on Kaggle GPU using the eligible manually reviewed, match-disjoint dataset (**307 manually verified frames** and **229 verified active-ball boxes**: **258 train images / 180 train boxes** and **49 validation images / 49 validation boxes**) with the configured `1280px`, `100`-epoch (`patience=20`), `lr0=0.001`, `cos_lr=True` schedule.
 
-The local NVIDIA driver reports an RTX 500 Ada (4 GB), but the installed PyTorch runtime reports `cuda_available=false` and zero CUDA devices. Per Sprint 3.5 scope, CUDA troubleshooting was not performed. A full 100-epoch, 1280px YOLO11s CPU run was not started because it is not a realistically bounded local experiment. The exported reviewed dataset is ready for the configured GPU run when a CUDA-visible runtime is available.
+The existing 74-frame SoccerTrack benchmark remains unchanged: precision **79.41%**, recall **49.09%**, F1 **0.607**. No generalisation claim is made yet because an independently reviewed, untouched final-test match is still required.
 
-On 2026-11-24, a real CPU pilot was launched with `configs/sprint3_5_ball_training_cpu_pilot.yaml`: YOLO11s, 1280px input, batch 1, one requested epoch, 258 reviewed train images, and 49 reviewed validation images. It reached the first training batch on an Intel Core Ultra 7 155H CPU at **161.6 seconds per iteration**; Ultralytics projected **11 hours 32 minutes** for the single epoch. The process was manually interrupted during the backward pass. This is a measured compute blocker, not a model result: no completed checkpoint, validation metric, or accuracy claim was produced.
+### Head-to-head validation on the 49-frame held-out match (`man_utd_4_4_aston_villa_highlights`)
+
+Reproducible comparison recorded in `outputs/sprint3_5/validation_head_to_head.json` via `python scripts/eval_sprint3_5_ball_comparison.py --device cpu` (both models evaluated at `imgsz=1280` on the exact same 49 validation frames / 49 GT boxes):
+
+| Model & Stage | Operating Conf | Precision | Recall | F1 (`<=25px`) | AP (`<=25px`) | AP50 (IoU>=0.50) | Best F1 (IoU>=0.50) | FP / frame | CPU Speed |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline `yolo11s.pt` (raw, COCO ball) | `>=0.35` | 61.1% | 44.9% | 0.518 | 47.89% | 10.04% | 0.200 | 0.286 | 833.3 ms/img |
+| Candidate `best.pt` (raw, ball) | `>=0.05` | 53.7% | 59.2% | 0.563 | 53.67% | 43.75% | 0.507 | 0.510 | 793.5 ms/img |
+| Baseline `yolo11s.pt` + `filter_ball_candidates` | `>=0.25` | 59.6% | 57.1% | 0.583 | 53.98% | 10.48% | 0.206 | 0.388 | 833.3 ms/img |
+| Candidate `best.pt` + `filter_ball_candidates` | `>=0.05` | **77.1%** | **55.1%** | **0.643** | **56.74%** | **45.23%** | **0.524** | **0.163** | **793.5 ms/img** |
+
+Key findings:
+- On the 49-frame held-out validation match, `best.pt` outperforms the COCO `yolo11s.pt` baseline in both raw (**0.563 vs 0.518 F1@25px**; **43.75% vs 10.04% AP50**) and pipeline-filtered (**0.643 vs 0.583 F1@25px**; **45.23% vs 10.48% AP50**) evaluations, while cutting false positives per frame by more than half (**0.163 vs 0.388**) and running slightly faster on CPU (**793.5 vs 833.3 ms/img**).
+- Because training contained only 180 positive boxes (and 78 negative frames), `best.pt` confidence scores are compressed downward (`conf >= 0.05` is the optimal operating threshold rather than `0.25`).
+- The baseline remains the production default until `best.pt` is validated end-to-end inside the full video tracking pipeline (with Kalman filtering) and evaluated on a genuinely untouched final-test match.
+
+### Prior local hardware blocker (historical record)
+
+The local NVIDIA driver reports an RTX 500 Ada (4 GB), but the installed PyTorch runtime reports `cuda_available=false` and zero CUDA devices. On 2026-11-24, a real CPU pilot was launched with `configs/sprint3_5_ball_training_cpu_pilot.yaml` (YOLO11s, 1280px, batch 1, 1 epoch) and reached 161.6 s/it (~11h 32m projected for 1 epoch) before being interrupted. Training was therefore executed on Kaggle GPU instead.
 
 ## PR fixes
 
@@ -27,4 +45,6 @@ On 2026-11-24, a real CPU pilot was launched with `configs/sprint3_5_ball_traini
 
 ## Required next action
 
-Run the configured candidate from a CUDA-visible environment with `python scripts/train_sprint3_5_yolo.py --execute --device 0`. Then evaluate the candidate against the unchanged baseline on the 49-frame held-out validation match, report precision, recall, F1, AP50, false positives per frame, and inference speed, and retain the baseline as production default unless the candidate wins on that comparison. An independently reviewed untouched final-test match is still required before generalisation claims.
+1. Wire `best.pt` (`conf=0.05`) as an opt-in ball-only detector inside the full video pipeline (with `filter_ball_candidates` + Kalman tracking) and benchmark end-to-end ball continuity and possession coverage on full clips (locally or on Kaggle GPU).
+2. Review the 40 queued SoccerTrack 132831 panoramic frames and expand the training dataset (targeting 1,000+ diverse ball boxes) for v2 fine-tuning to improve recall and confidence calibration.
+3. Evaluate the frozen candidate on an independently reviewed, untouched final-test match before promoting it to production default or making generalisation claims.

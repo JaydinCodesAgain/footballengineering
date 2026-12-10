@@ -1,0 +1,53 @@
+{
+  "video": "data\\Man Utd 4-4 Aston Villa _ Highlights.mp4",
+  "start_frame": 0,
+  "max_frames": 50,
+  "stride": 2,
+  "device": "cpu",
+  "baseline": {
+    "label": "Baseline (yolo11s.pt + Kalman + ROI)",
+    "frames_processed": 50,
+    "observed_frames": 34,
+    "observed_pct": 68.0,
+    "roi_recovered_frames": 4,
+    "predicted_frames": 9,
+    "tracked_frames": 43,
+    "tracked_pct": 86.0,
+    "missing_frames": 7,
+    "max_missing_gap": 3,
+    "fps": 0.85,
+    "ms_per_frame": 1182.5,
+    "gt_overlap": {
+      "frames": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "candidate": {
+    "label": "Candidate (yolo11s.pt + best.pt@0.05 + Kalman + ROI)",
+    "frames_processed": 50,
+    "observed_frames": 39,
+    "observed_pct": 78.0,
+    "roi_recovered_frames": 9,
+    "predicted_frames": 7,
+    "tracked_frames": 46,
+    "tracked_pct": 92.0,
+    "missing_frames": 4,
+    "max_missing_gap": 3,
+    "fps": 0.49,
+    "ms_per_frame": 2036.0,
+    "gt_overlap": {
+      "frames": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    }
+  }
+}
